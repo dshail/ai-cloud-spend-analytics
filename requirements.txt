@@ -1,0 +1,58 @@
+# Core dependencies for AI-Native Cloud Spend Analytics
+
+# Web Framework
+fastapi
+uvicorn[standard]
+starlette
+
+# Request/Response Models
+pydantic
+python-multipart
+
+# Database
+pandas
+sqlalchemy
+
+# AI/ML Core
+openai
+langchain
+langchain-openai
+openrouter  # For LLM with Grok model
+
+# Vector Store
+chromadb
+
+# Embeddings and LLMs
+tiktoken
+
+# HTTP Clients
+requests
+aiohttp
+httpx
+
+# Data Processing
+numpy
+scipy
+
+# Observability
+structlog
+python-json-logger
+
+# Caching
+cachetools
+
+# Environment
+python-dotenv
+
+# Security
+bcrypt
+python-jose[cryptography]
+
+# Async Support
+asyncio-throttle
+
+# Date/Time
+python-dateutil
+
+# Utilities
+pathlib2

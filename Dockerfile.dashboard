@@ -1,0 +1,36 @@
+# Use official Python image
+FROM python:3.9-slim
+
+ENV PYTHONDONTWRITEBYTECODE 1
+ENV PYTHONUNBUFFERED 1
+ENV PATH="/app/.local/bin:$PATH"
+
+WORKDIR /app
+
+# Install necessary system dependencies
+RUN apt-get update && apt-get install -y \
+    build-essential \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install Python dependencies from single requirements.txt
+COPY requirements.txt ./
+RUN pip install --upgrade pip && \
+    pip install --no-cache-dir -r requirements.txt
+
+# Copy main Streamlit dashboard code
+COPY dashboard_streamlit.py ./
+
+# Copy data folder (and other required code/tools if needed)
+COPY data ./data
+
+# (Optional) Copy in any other shared code modules if you import them in dashboard_streamlit.py
+# COPY rag_system.py ./
+# COPY chroma_db ./chroma_db
+
+# Streamlit server config for container usage
+RUN mkdir -p /root/.streamlit && \
+    echo "[server]\nheadless = true\nenableCORS = false\nport = 8501" > /root/.streamlit/config.toml
+
+EXPOSE 8501
+
+CMD ["streamlit", "run", "dashboard_streamlit.py", "--server.port=8501", "--server.enableCORS=false"]
